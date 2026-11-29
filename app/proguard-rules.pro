@@ -1,0 +1,4 @@
+-dontwarn kotlinx.coroutines.**
+-dontwarn com.google.errorprone.**
+-dontwarn javax.annotation.**
+-keep class com.renaldi.colorimeter.** { *; }
