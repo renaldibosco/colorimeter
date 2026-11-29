@@ -21,11 +21,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Build release APK
         run: ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Rename
-        run: cp app/build/outputs/apk/release/app-release.apk colorimeter.apk
+      - name: Collect the APK
+        run: |
+          find app/build/outputs -name "*.apk" -print
+          APK=$(find app/build/outputs -name "*.apk" | head -1)
+          cp "$APK" colorimeter.apk
           ls -lh colorimeter.apk
 
       - uses: actions/upload-artifact@v4
@@ -43,7 +46,7 @@ jobs:
           git rm -rf --cached . >/dev/null 2>&1 || true
           rm -rf app gradle .github gradlew settings.gradle.kts build.gradle.kts gradle.properties README.md .gitignore
           cp /tmp/out/colorimeter.apk .
-          echo "Built APK. Branch is replaced on every build." > README.md
+          echo "Built APK. This branch is replaced on every build." > README.md
           git add colorimeter.apk README.md
           git commit -q -m "APK build ${{ github.run_number }}"
           git push -f origin apk-tmp:apk
