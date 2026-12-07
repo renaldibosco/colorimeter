@@ -1,5 +1,10 @@
 # Colorimeter
 
+![platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android) ![language](https://img.shields.io/badge/language-Kotlin-7F52FF?style=flat-square&logo=kotlin) ![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
+**[⬇ Latest build (Actions artifact)](https://github.com/renaldibosco/colorimeter/actions)**
+
+
 Turns an Android phone into a working colorimeter. The camera is the detector.
 
 A coloured solution absorbs light, and the more concentrated it is the less light
@@ -44,3 +49,8 @@ and the calibration redone whenever the lighting or the box changes.
     ./gradlew assembleDebug
 
 Or push to `main` and collect `colorimeter.apk` from the Actions artifacts.
+
+---
+
+**Author:** Paul Renaldi · B.Sc. Biotechnology, Arignar Anna College (Arts & Science), Krishnagiri · [GitHub](https://github.com/renaldibosco)  
+**License:** MIT, see [LICENSE](LICENSE).
